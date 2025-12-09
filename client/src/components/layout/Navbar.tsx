@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Menu, X, Code2, Terminal, Cpu, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/theme-provider";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);

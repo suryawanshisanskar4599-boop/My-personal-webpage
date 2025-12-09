@@ -8,7 +8,7 @@ import Home from "@/pages/Home";
 import { Preloader } from "@/components/ui/Preloader";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ThemeProvider } from "next-themes";
+import { ThemeProvider } from "@/components/theme-provider";
 
 function Router() {
   return (
@@ -29,7 +29,7 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   return (
-    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <Toaster />
