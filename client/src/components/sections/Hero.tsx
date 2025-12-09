@@ -1,9 +1,29 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBg from "@assets/generated_images/modern_abstract_blue_and_indigo_geometric_technology_background..png";
 
 export function Hero() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8 },
+    },
+  };
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
       {/* Background Image with Modern Gradient Overlay */}
@@ -22,38 +42,36 @@ export function Hero() {
       <div className="container mx-auto px-6 z-20 relative">
         <div className="max-w-4xl mx-auto text-center md:text-left">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
           >
             <motion.div 
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 }}
+              variants={itemVariants}
               className="inline-flex items-center px-4 py-2 mb-8 border border-accent/20 rounded-full bg-accent/5 backdrop-blur-sm"
             >
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse mr-2" />
               <span className="text-sm font-medium text-accent tracking-wide">Available for Hire</span>
             </motion.div>
             
-            <h1 className="text-6xl md:text-8xl font-bold font-heading leading-tight mb-6">
+            <motion.h1 variants={itemVariants} className="text-6xl md:text-8xl font-bold font-heading leading-tight mb-6">
               Hi, I'm <span className="text-foreground dark:text-white">Sanskar</span>
               <br />
               <span className="text-gradient">Future Architect.</span>
-            </h1>
+            </motion.h1>
             
-            <p className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-2xl leading-relaxed md:mx-0 mx-auto">
+            <motion.p variants={itemVariants} className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-2xl leading-relaxed md:mx-0 mx-auto">
               Engineering Student & Full Stack Developer crafting secure, scalable, and intelligent digital experiences.
-            </p>
+            </motion.p>
 
-            <div className="flex flex-col md:flex-row items-center gap-4 justify-center md:justify-start">
+            <motion.div variants={itemVariants} className="flex flex-col md:flex-row items-center gap-4 justify-center md:justify-start">
               <Button size="lg" className="h-14 px-8 text-lg rounded-full bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25 transition-all hover:scale-105 text-white">
                 Explore Work <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
               <Button variant="outline" size="lg" className="h-14 px-8 text-lg rounded-full border-foreground/10 hover:bg-foreground/5 transition-all hover:scale-105">
                 Download Resume
               </Button>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>
