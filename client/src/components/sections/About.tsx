@@ -6,9 +6,10 @@ export function About() {
     <section id="about" className="py-24 bg-secondary/30 relative overflow-hidden">
       <div className="container mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
           className="max-w-4xl mx-auto"
         >
           <div className="grid md:grid-cols-[1fr_2fr] gap-12 items-start">

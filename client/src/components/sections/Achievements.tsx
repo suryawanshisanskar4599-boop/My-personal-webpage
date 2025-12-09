@@ -7,7 +7,12 @@ export function Achievements() {
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16">
           {/* Achievements Column */}
-          <div>
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.3 }}
+            transition={{ duration: 0.6 }}
+          >
             <h2 className="text-3xl font-bold font-heading mb-8">Achievements</h2>
             <div className="space-y-6">
               {[
@@ -34,8 +39,8 @@ export function Achievements() {
                   key={item.title}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
+                  viewport={{ once: false, amount: 0.3 }}
+                  transition={{ delay: index * 0.1, duration: 0.5 }}
                   className="flex gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/30 transition-colors"
                 >
                   <div className={`p-3 rounded-lg bg-background ${item.color}`}>
@@ -48,10 +53,15 @@ export function Achievements() {
                 </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Learning Roadmap Column */}
-          <div>
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
             <h2 className="text-3xl font-bold font-heading mb-8">Current Learning</h2>
             <div className="relative border-l border-border pl-8 space-y-12">
               {[
@@ -78,8 +88,8 @@ export function Achievements() {
                   key={item.title}
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
+                  viewport={{ once: false, amount: 0.3 }}
+                  transition={{ delay: index * 0.1 + 0.3, duration: 0.5 }}
                   className="relative"
                 >
                   {/* Timeline Dot */}
@@ -100,6 +110,7 @@ export function Achievements() {
                     <motion.div 
                       initial={{ width: 0 }}
                       whileInView={{ width: `${item.progress}%` }}
+                      viewport={{ once: false }}
                       transition={{ duration: 1, ease: "easeOut" }}
                       className="h-full bg-gradient-to-r from-primary to-blue-400"
                     />
@@ -107,7 +118,7 @@ export function Achievements() {
                 </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

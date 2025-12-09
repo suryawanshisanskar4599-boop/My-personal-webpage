@@ -43,9 +43,10 @@ export function Projects() {
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.3 }}
+            transition={{ duration: 0.6 }}
           >
             <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4">Featured <span className="text-gradient">Projects</span></h2>
             <p className="text-muted-foreground text-lg">
@@ -62,10 +63,10 @@ export function Projects() {
           {projects.map((project, index) => (
             <motion.div
               key={project.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              viewport={{ once: false, amount: 0.1 }}
+              transition={{ delay: index * 0.1, duration: 0.6 }}
               className="group relative rounded-3xl overflow-hidden bg-card border border-white/5 hover:border-primary/50 transition-all duration-500"
             >
               {/* Image Section */}

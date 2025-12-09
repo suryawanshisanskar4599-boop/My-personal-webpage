@@ -56,9 +56,10 @@ export function Skills() {
       <div className="container mx-auto px-6 relative z-10">
         <div className="mb-20 text-center md:text-left">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.3 }}
+            transition={{ duration: 0.6 }}
           >
             <h2 className="text-4xl md:text-5xl font-bold font-heading mb-6">Technical <span className="text-gradient">Arsenal</span></h2>
             <p className="text-muted-foreground text-lg max-w-2xl">
@@ -71,10 +72,10 @@ export function Skills() {
           {skills.map((skill, index) => (
             <motion.div
               key={skill.category}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              viewport={{ once: false, amount: 0.1 }}
+              transition={{ delay: index * 0.1, duration: 0.5 }}
               whileHover={{ y: -5 }}
               className="glass-card p-8 rounded-2xl group relative overflow-hidden"
             >
