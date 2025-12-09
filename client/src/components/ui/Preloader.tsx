@@ -5,6 +5,11 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    // Play startup sound
+    const audio = new Audio("https://cdn.pixabay.com/audio/2022/03/15/audio_765c3b1029.mp3");
+    audio.volume = 0.5;
+    audio.play().catch((e) => console.log("Audio autoplay blocked by browser policy:", e));
+
     const timer = setInterval(() => {
       setProgress((prev) => {
         const next = prev + Math.random() * 10;
