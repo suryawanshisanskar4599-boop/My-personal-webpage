@@ -24,6 +24,26 @@ export function Hero() {
     },
   };
 
+  const nameVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.5,
+      },
+    },
+  };
+
+  const letterVariants = {
+    hidden: { opacity: 0, y: 20, rotateX: 90 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      rotateX: 0,
+    },
+  };
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
       {/* Background Image with Modern Gradient Overlay */}
@@ -55,7 +75,23 @@ export function Hero() {
             </motion.div>
             
             <motion.h1 variants={itemVariants} className="text-6xl md:text-8xl font-bold font-heading leading-tight mb-6">
-              Hi, I'm <span className="text-foreground dark:text-white">Sanskar</span>
+              Hi, I'm{" "}
+              <motion.span 
+                variants={nameVariants}
+                initial="hidden"
+                animate="visible"
+                className="inline-block text-foreground dark:text-white"
+              >
+                {Array.from("Sanskar").map((char, index) => (
+                  <motion.span
+                    key={index}
+                    variants={letterVariants}
+                    className="inline-block"
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </motion.span>
               <br />
               <span className="text-gradient">Future Architect.</span>
             </motion.h1>
