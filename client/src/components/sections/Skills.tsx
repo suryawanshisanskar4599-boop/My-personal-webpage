@@ -1,46 +1,70 @@
 import { motion } from "framer-motion";
-import { Code, Server, Shield, Database, Cpu, Globe } from "lucide-react";
+import { Code, Server, Shield, Database, Cpu, Globe, Terminal, Lock, Cloud } from "lucide-react";
 
 const skills = [
   {
     category: "Languages",
     icon: Code,
+    color: "text-blue-400",
+    bg: "bg-blue-400/10",
     items: ["Java", "Python", "C/C++", "JavaScript", "TypeScript"],
   },
   {
-    category: "Web Development",
+    category: "Full Stack",
     icon: Globe,
-    items: ["HTML5", "CSS3", "React", "Node.js", "Express", "Tailwind CSS"],
-  },
-  {
-    category: "Core Concepts",
-    icon: Cpu,
-    items: ["Data Structures", "Algorithms", "Operating Systems", "Computer Networks"],
+    color: "text-indigo-400",
+    bg: "bg-indigo-400/10",
+    items: ["React.js", "Node.js", "Express", "Tailwind CSS", "HTML5/CSS3"],
   },
   {
     category: "Cybersecurity",
     icon: Shield,
-    items: ["Network Security", "Cryptography Basics", "Ethical Hacking", "Linux Hardening"],
+    color: "text-emerald-400",
+    bg: "bg-emerald-400/10",
+    items: ["Network Security", "Ethical Hacking", "Cryptography", "Linux Hardening", "Pen Testing"],
   },
   {
-    category: "Databases",
+    category: "Core Engineering",
+    icon: Cpu,
+    color: "text-orange-400",
+    bg: "bg-orange-400/10",
+    items: ["Data Structures", "Algorithms", "OS Architecture", "Computer Networks"],
+  },
+  {
+    category: "Data & Storage",
     icon: Database,
-    items: ["SQL", "MongoDB", "PostgreSQL", "DBMS Principles"],
+    color: "text-purple-400",
+    bg: "bg-purple-400/10",
+    items: ["SQL", "MongoDB", "PostgreSQL", "DBMS"],
   },
   {
-    category: "Tools & Platforms",
-    icon: Server,
-    items: ["Git & GitHub", "Linux/Unix", "VS Code", "IntelliJ IDEA", "Postman"],
+    category: "DevOps & Tools",
+    icon: Terminal,
+    color: "text-pink-400",
+    bg: "bg-pink-400/10",
+    items: ["Git/GitHub", "Linux/Unix", "VS Code", "Docker Basics", "Postman"],
   },
 ];
 
 export function Skills() {
   return (
-    <section id="skills" className="py-24 relative">
-      <div className="container mx-auto px-6">
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold font-heading mb-4">Technical Arsenal</h2>
-          <div className="h-1 w-20 bg-primary rounded-full" />
+    <section id="skills" className="section-padding relative overflow-hidden">
+      {/* Background Decor */}
+      <div className="absolute top-1/2 left-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] -translate-y-1/2" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-[100px]" />
+
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="mb-20 text-center md:text-left">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-4xl md:text-5xl font-bold font-heading mb-6">Technical <span className="text-gradient">Arsenal</span></h2>
+            <p className="text-muted-foreground text-lg max-w-2xl">
+              A comprehensive toolkit covering the full spectrum of modern software engineering, from low-level systems to high-level interfaces.
+            </p>
+          </motion.div>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -51,24 +75,29 @@ export function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="glass-card p-6 rounded-2xl hover:border-primary/50 transition-colors group"
+              whileHover={{ y: -5 }}
+              className="glass-card p-8 rounded-2xl group relative overflow-hidden"
             >
-              <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+              {/* Card Gradient Overlay on Hover */}
+              <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              
+              <div className="relative z-10">
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-6 ${skill.bg} ${skill.color} group-hover:scale-110 transition-transform duration-300`}>
                   <skill.icon className="w-6 h-6" />
                 </div>
-                <h3 className="font-bold text-xl">{skill.category}</h3>
-              </div>
-              
-              <div className="flex flex-wrap gap-2">
-                {skill.items.map((item) => (
-                  <span
-                    key={item}
-                    className="px-3 py-1 text-sm rounded-full bg-secondary text-secondary-foreground border border-border"
-                  >
-                    {item}
-                  </span>
-                ))}
+                
+                <h3 className="font-bold text-xl mb-4 group-hover:text-primary transition-colors">{skill.category}</h3>
+                
+                <div className="flex flex-wrap gap-2">
+                  {skill.items.map((item) => (
+                    <span
+                      key={item}
+                      className="px-3 py-1 text-xs font-medium rounded-md bg-secondary/50 text-secondary-foreground border border-white/5 hover:border-primary/30 transition-colors"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
             </motion.div>
           ))}

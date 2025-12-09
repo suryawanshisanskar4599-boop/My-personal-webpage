@@ -1,61 +1,73 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBg from "@assets/generated_images/modern_abstract_blue_and_indigo_geometric_technology_background..png";
 
 export function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/90 to-background z-10" />
+      {/* Background Image with Modern Gradient Overlay */}
+      <div className="absolute inset-0 z-0 select-none">
+        <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/80 to-background z-10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-transparent to-background/90 z-10" />
         <img 
           src={heroBg} 
           alt="Abstract Technology Background" 
-          className="w-full h-full object-cover opacity-40"
+          className="w-full h-full object-cover opacity-50 scale-105 animate-pulse duration-[10000ms]"
         />
+        {/* Grid Overlay for Cyber effect */}
+        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 z-10 mix-blend-overlay" />
       </div>
 
       <div className="container mx-auto px-6 z-20 relative">
-        <div className="max-w-3xl">
+        <div className="max-w-4xl mx-auto text-center md:text-left">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <div className="inline-block px-3 py-1 mb-4 border border-primary/30 rounded-full bg-primary/10 backdrop-blur-sm">
-              <span className="text-sm font-medium text-primary">Portfolio 2025</span>
-            </div>
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2 }}
+              className="inline-flex items-center px-4 py-2 mb-8 border border-accent/20 rounded-full bg-accent/5 backdrop-blur-sm"
+            >
+              <span className="w-2 h-2 rounded-full bg-accent animate-pulse mr-2" />
+              <span className="text-sm font-medium text-accent tracking-wide">Available for Hire</span>
+            </motion.div>
             
-            <h1 className="text-5xl md:text-7xl font-bold font-heading leading-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-blue-200">
-              Hi, I'm Sanskar <br />
-              <span className="text-primary">Developer.</span> Engineer.
+            <h1 className="text-6xl md:text-8xl font-bold font-heading leading-tight mb-6">
+              Hi, I'm <span className="text-white">Sanskar</span>
+              <br />
+              <span className="text-gradient">Future Architect.</span>
             </h1>
             
-            <p className="text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
-              18-year-old Engineering Student at TCET. Passionate about Full Stack Development, Cybersecurity, and building intelligent systems.
+            <p className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-2xl leading-relaxed md:mx-0 mx-auto">
+              Engineering Student & Full Stack Developer crafting secure, scalable, and intelligent digital experiences.
             </p>
 
-            <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="h-12 px-8 text-base">
-                View Projects <ArrowRight className="ml-2 w-4 h-4" />
+            <div className="flex flex-col md:flex-row items-center gap-4 justify-center md:justify-start">
+              <Button size="lg" className="h-14 px-8 text-lg rounded-full bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25 transition-all hover:scale-105">
+                Explore Work <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
-              
-              <div className="flex items-center gap-4 ml-2">
-                <a href="#" className="p-2 text-muted-foreground hover:text-primary transition-colors">
-                  <Github className="w-6 h-6" />
-                </a>
-                <a href="#" className="p-2 text-muted-foreground hover:text-primary transition-colors">
-                  <Linkedin className="w-6 h-6" />
-                </a>
-                <a href="#" className="p-2 text-muted-foreground hover:text-primary transition-colors">
-                  <Mail className="w-6 h-6" />
-                </a>
-              </div>
+              <Button variant="outline" size="lg" className="h-14 px-8 text-lg rounded-full border-white/10 hover:bg-white/5 transition-all hover:scale-105">
+                Download Resume
+              </Button>
             </div>
           </motion.div>
         </div>
       </div>
+
+      {/* Scroll Indicator */}
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1, duration: 1 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-muted-foreground flex flex-col items-center gap-2"
+      >
+        <span className="text-xs uppercase tracking-widest">Scroll</span>
+        <ChevronDown className="animate-bounce w-5 h-5" />
+      </motion.div>
     </section>
   );
 }
