@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Github, Linkedin, Mail, ChevronDown } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBg from "@assets/generated_images/modern_abstract_blue_and_indigo_geometric_technology_background..png";
 
@@ -13,7 +13,7 @@ export function Hero() {
         <img 
           src={heroBg} 
           alt="Abstract Technology Background" 
-          className="w-full h-full object-cover opacity-50 scale-105 animate-pulse duration-[10000ms]"
+          className="w-full h-full object-cover opacity-50 scale-105 animate-pulse duration-[10000ms] dark:opacity-50 opacity-20"
         />
         {/* Grid Overlay for Cyber effect */}
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 z-10 mix-blend-overlay" />
@@ -37,7 +37,7 @@ export function Hero() {
             </motion.div>
             
             <h1 className="text-6xl md:text-8xl font-bold font-heading leading-tight mb-6">
-              Hi, I'm <span className="text-white">Sanskar</span>
+              Hi, I'm <span className="text-foreground dark:text-white">Sanskar</span>
               <br />
               <span className="text-gradient">Future Architect.</span>
             </h1>
@@ -47,27 +47,16 @@ export function Hero() {
             </p>
 
             <div className="flex flex-col md:flex-row items-center gap-4 justify-center md:justify-start">
-              <Button size="lg" className="h-14 px-8 text-lg rounded-full bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25 transition-all hover:scale-105">
+              <Button size="lg" className="h-14 px-8 text-lg rounded-full bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25 transition-all hover:scale-105 text-white">
                 Explore Work <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
-              <Button variant="outline" size="lg" className="h-14 px-8 text-lg rounded-full border-white/10 hover:bg-white/5 transition-all hover:scale-105">
+              <Button variant="outline" size="lg" className="h-14 px-8 text-lg rounded-full border-foreground/10 hover:bg-foreground/5 transition-all hover:scale-105">
                 Download Resume
               </Button>
             </div>
           </motion.div>
         </div>
       </div>
-
-      {/* Scroll Indicator */}
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-muted-foreground flex flex-col items-center gap-2"
-      >
-        <span className="text-xs uppercase tracking-widest">Scroll</span>
-        <ChevronDown className="animate-bounce w-5 h-5" />
-      </motion.div>
     </section>
   );
 }

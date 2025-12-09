@@ -6,15 +6,22 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import { Preloader } from "@/components/ui/Preloader";
-import { useState, useEffect } from "react";
-import { AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ThemeProvider } from "next-themes";
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route component={NotFound} />
-    </Switch>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+    >
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route component={NotFound} />
+      </Switch>
+    </motion.div>
   );
 }
 
@@ -22,18 +29,20 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <AnimatePresence mode="wait">
-          {loading ? (
-            <Preloader key="preloader" onComplete={() => setLoading(false)} />
-          ) : (
-            <Router key="router" />
-          )}
-        </AnimatePresence>
-      </TooltipProvider>
-    </QueryClientProvider>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Toaster />
+          <AnimatePresence mode="wait">
+            {loading ? (
+              <Preloader key="preloader" onComplete={() => setLoading(false)} />
+            ) : (
+              <Router key="router" />
+            )}
+          </AnimatePresence>
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }
 
