@@ -44,7 +44,7 @@ export function About() {
                   I'm Sanskar Satish Suryawanshi, an 18-year-old engineering student specializing in Computer Engineering at TCET. My journey in technology is driven by a deep curiosity for how things work under the hood—from the low-level logic of Operating Systems to the high-level architecture of Full Stack Applications.
                 </p>
                 <p>
-                  I achieved a 94 percentile in CET, reflecting my dedication to academic excellence. Beyond the classroom, I actively participate in hackathons, present technical papers, and lead teams in Model United Nations conferences.
+                  I achieved a 78 percentile in CET, reflecting my dedication to academic excellence. Beyond the classroom, I actively participate in hackathons, present technical papers, and lead teams in Model United Nations conferences.
                 </p>
                 <p>
                   My current focus is bridging the gap between software development and cybersecurity, ensuring that the systems I build are not just functional, but secure and resilient.

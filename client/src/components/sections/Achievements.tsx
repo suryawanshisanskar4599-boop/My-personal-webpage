@@ -18,20 +18,20 @@ export function Achievements() {
               {[
                 {
                   icon: Trophy,
-                  title: "94 Percentile in CET",
-                  desc: "Secured top rank in Common Entrance Test, demonstrating strong aptitude in Physics, Chemistry, and Mathematics.",
+                  title: "78 Percentile in CET",
+                  desc: "Secured rank in Common Entrance Test, demonstrating strong aptitude in Physics, Chemistry, and Mathematics.",
                   color: "text-yellow-500",
                 },
                 {
                   icon: Award,
-                  title: "MUN First Place",
-                  desc: "Winner of Model United Nations conference. Led the committee with diplomatic skills and strategic thinking.",
+                  title: "Hackathon By JP Morgen",
+                  desc: "First rank in hackaton by Jp Morgen . Led the committee with skills and strategic thinking. by sloving the concepts and by coding",
                   color: "text-blue-500",
                 },
                 {
                   icon: FileText,
                   title: "Paper Presentation Winner",
-                  desc: "First prize in Technical Paper Presentation on 'Future of AI in Cybersecurity' at College Tech Fest.",
+                  desc: "First prize in Paper Presentation on at Inter College Level.",
                   color: "text-purple-500",
                 },
               ].map((item, index) => (

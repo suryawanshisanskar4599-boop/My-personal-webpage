@@ -4,32 +4,24 @@ import { Button } from "@/components/ui/button";
 
 const projects = [
   {
-    title: "Radio Altimeter Avionics",
-    category: "Engineering",
-    description: "Designed and simulated a radio altimeter system for aviation altitude measurement. Implemented signal processing algorithms.",
-    image: "https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&q=80&w=800",
-    tags: ["Electronics", "Signal Processing", "Matlab"],
-    links: { github: "#", demo: "#" },
-  },
-  {
-    title: "AI Search Algorithms",
-    category: "Artificial Intelligence",
+    title: "AI Search Algorithms  ",
+    category: "Artificial Intelligence 🚧 Ongoing Development",
     description: "Implementation of various search algorithms (A*, BFS, DFS) for pathfinding. Analyzed time and space complexity.",
     image: "https://images.unsplash.com/photo-1555255707-c07966088b7b?auto=format&fit=crop&q=80&w=800",
     tags: ["Python", "AI", "Algorithms"],
     links: { github: "#", demo: "#" },
   },
   {
-    title: "Secure Network Chat",
-    category: "Cybersecurity",
+    title: "Secure Network Chat  ",
+    category: "Cybersecurity 🚧 Ongoing Development",
     description: "A secure chat application utilizing end-to-end encryption. Demonstrates socket programming and cryptography.",
     image: "https://images.unsplash.com/photo-1563206767-5b1d97289374?auto=format&fit=crop&q=80&w=800",
     tags: ["Java", "Networking", "Security"],
     links: { github: "#", demo: "#" },
   },
   {
-    title: "OS Simulator",
-    category: "Systems",
+    title: "OS Simulator  ",
+    category: "Systems 🚧 Ongoing Development",
     description: "Simulation of OS scheduling algorithms (Round Robin, FCFS) and memory management visualization.",
     image: "https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?auto=format&fit=crop&q=80&w=800",
     tags: ["C++", "OS", "Simulation"],
